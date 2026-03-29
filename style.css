@@ -1,0 +1,352 @@
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@300;400;500;600&display=swap');
+
+:root {
+  --color-bg: #faf9f7;
+  --color-surface: #ffffff;
+  --color-text: #2c2c2c;
+  --color-text-muted: #6b6b6b;
+  --color-accent: #8b2332;
+  --color-accent-light: #f3e8ea;
+  --color-border: #e5e2de;
+  --color-nav-bg: #2c2c2c;
+  --color-nav-text: #f0ede8;
+  --font-display: 'Crimson Pro', Georgia, serif;
+  --font-body: 'Source Sans 3', 'Segoe UI', sans-serif;
+  --max-width: 860px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+a:hover {
+  color: #6a1a27;
+  text-decoration: underline;
+}
+
+/* ── Navigation ── */
+
+nav {
+  background: var(--color-nav-bg);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 1px 8px rgba(0,0,0,0.12);
+}
+
+nav .nav-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+}
+
+nav .site-name {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--color-nav-text);
+  letter-spacing: 0.02em;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 8px;
+}
+
+nav ul li a {
+  display: block;
+  padding: 8px 18px;
+  color: var(--color-nav-text);
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  border-radius: 4px;
+  transition: background 0.2s, color 0.2s;
+  text-decoration: none;
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+  text-decoration: none;
+}
+
+/* ── Main Content ── */
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+
+/* ── Home Page ── */
+
+.hero {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+  margin-bottom: 40px;
+}
+
+.hero-photo {
+  flex-shrink: 0;
+  width: 220px;
+  height: 280px;
+  border-radius: 6px;
+  object-fit: cover;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  border: 3px solid var(--color-border);
+}
+
+.hero-text h1 {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 4px;
+  line-height: 1.2;
+}
+
+.hero-text .subtitle {
+  font-size: 1.05rem;
+  color: var(--color-accent);
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+
+.hero-text .bio {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--color-text);
+}
+
+/* ── Research Page ── */
+
+.page-title {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 8px;
+  line-height: 1.2;
+}
+
+.page-subtitle {
+  color: var(--color-text-muted);
+  font-size: 1rem;
+  margin-bottom: 36px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid var(--color-border);
+}
+
+.section-heading {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  margin: 40px 0 20px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.section-heading:first-of-type {
+  margin-top: 0;
+}
+
+ol.paper-list {
+  list-style: none;
+  counter-reset: paper;
+  padding: 0;
+}
+
+ol.paper-list > li {
+  counter-increment: paper;
+  position: relative;
+  padding: 16px 0 16px 48px;
+  border-bottom: 1px solid #f0ede8;
+  line-height: 1.7;
+}
+
+ol.paper-list > li::before {
+  content: counter(paper) ".";
+  position: absolute;
+  left: 0;
+  top: 16px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--color-accent);
+  width: 36px;
+  text-align: right;
+}
+
+ol.paper-list > li:last-child {
+  border-bottom: none;
+}
+
+.paper-title {
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.paper-coauthors {
+  color: var(--color-text-muted);
+  font-size: 0.93rem;
+}
+
+.paper-journal {
+  font-style: italic;
+  color: var(--color-text-muted);
+  font-size: 0.93rem;
+}
+
+.paper-links {
+  margin-top: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.paper-links a {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 2px 10px;
+  border-radius: 3px;
+  background: var(--color-accent-light);
+  color: var(--color-accent);
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.paper-links a:hover {
+  background: #e6d0d4;
+  text-decoration: none;
+}
+
+.media-coverage {
+  margin-top: 6px;
+  font-size: 0.88rem;
+}
+
+.media-coverage span {
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.status-tag {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 2px 8px;
+  border-radius: 3px;
+  background: #e8f0e8;
+  color: #3a6e3a;
+  margin-left: 4px;
+}
+
+/* ── Contact Page ── */
+
+.contact-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 36px 40px;
+  max-width: 520px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+}
+
+.contact-card h2 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  margin-bottom: 20px;
+}
+
+.contact-item {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 14px;
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+
+.contact-label {
+  font-weight: 600;
+  min-width: 65px;
+  color: var(--color-text-muted);
+  flex-shrink: 0;
+}
+
+/* ── Footer ── */
+
+footer {
+  text-align: center;
+  padding: 24px;
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+  border-top: 1px solid var(--color-border);
+}
+
+/* ── Responsive ── */
+
+@media (max-width: 640px) {
+  .hero {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .hero-photo {
+    width: 180px;
+    height: 230px;
+  }
+  .hero-text h1 {
+    font-size: 1.8rem;
+  }
+  ol.paper-list > li {
+    padding-left: 36px;
+  }
+  ol.paper-list > li::before {
+    width: 26px;
+  }
+  .contact-card {
+    padding: 24px;
+  }
+  nav .nav-inner {
+    flex-direction: column;
+    height: auto;
+    padding: 12px 24px;
+    gap: 8px;
+  }
+}
